@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-spotify-black text-white;
+  }
+  
+  body {
+    @apply bg-spotify-black text-white overflow-hidden;
+  }
+  
+  * {
+    @apply scrollbar-thin scrollbar-thumb-spotify-gray;
+    scrollbar-color: #535353 transparent;
+  }
+}
+
+@layer components {
+  .sidebar-item {
+    @apply flex items-center space-x-4 text-spotify-lightgray hover:text-white transition-colors duration-200 cursor-pointer p-2 rounded-md hover:bg-spotify-dark;
+  }
+  
+  .sidebar-item.active {
+    @apply text-white bg-spotify-dark;
+  }
+  
+  .song-row {
+    @apply grid grid-cols-12 gap-4 px-4 py-2 hover:bg-spotify-dark rounded-md transition-colors duration-200 cursor-pointer;
+  }
+  
+  .song-row:hover .play-button {
+    @apply opacity-100;
+  }
+  
+  .play-button {
+    @apply opacity-0 transition-opacity duration-200;
+  }
+  
+  .control-button {
+    @apply text-spotify-lightgray hover:text-white transition-colors duration-200 cursor-pointer;
+  }
+  
+  .control-button.active {
+    @apply text-spotify-green;
+  }
+  
+  .progress-bar {
+    @apply w-full h-1 bg-spotify-gray rounded-full cursor-pointer;
+  }
+  
+  .progress-fill {
+    @apply h-full bg-white rounded-full transition-all duration-100;
+  }
+  
+  .volume-slider {
+    @apply w-full h-1 bg-spotify-gray rounded-full cursor-pointer;
+  }
+  
+  .volume-fill {
+    @apply h-full bg-white rounded-full;
+  }
+}
+
+/* Custom scrollbar styles */
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+.scrollbar-thumb-spotify-gray {
+  scrollbar-color: #535353 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #535353;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b3b3b3;
+}
